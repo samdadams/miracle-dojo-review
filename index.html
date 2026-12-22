@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Miracle Dojo · Video Review</title>
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: #14161f;
+      --surface-2: #1c1f2b;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f0f0f5;
+      --muted: #9a9eb0;
+      --gold: #f4b955;
+      --gold-dim: rgba(244, 185, 85, 0.14);
+      --teal: #69c5c7;
+      --teal-dim: rgba(105, 197, 199, 0.16);
+      --coral: #e07a6f;
+      --coral-dim: rgba(224, 122, 111, 0.16);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #171925 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 120px;
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 12, 16, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+    }
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 185, 85, 0.55);
+      background: var(--gold-dim);
+      color: var(--gold);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+    .reviewer-input {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      width: 210px;
+    }
+    .reviewer-input:focus { outline: none; border-color: var(--gold); }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--gold);
+      color: #111218;
+      border-color: var(--gold);
+    }
+
+    .progress-bar-wrap {
+      height: 5px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), var(--gold));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    main {
+      max-width: 920px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .intro-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .intro-card strong { color: var(--text); }
+
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+    .video-card.status-approved { border-color: rgba(105, 197, 199, 0.55); }
+    .video-card.status-needs_work { border-color: rgba(224, 122, 111, 0.55); }
+
+    .card-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-title-group { display: flex; flex-direction: column; gap: 3px; }
+    .card-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+    .card-title { font-size: 19px; font-weight: 700; color: var(--text); }
+    .card-subtitle { font-size: 13px; color: var(--muted); }
+
+    .submitted-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--teal-dim);
+      color: var(--teal);
+      border: 1px solid rgba(105, 197, 199, 0.45);
+    }
+
+    .card-body {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 22px;
+      padding: 20px;
+      align-items: start;
+    }
+    @media (max-width: 760px) {
+      .card-body { grid-template-columns: 1fr; }
+    }
+
+    .player-wrap {
+      background: #06070a;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      aspect-ratio: 9 / 16;
+      max-height: 510px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .player-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #06070a;
+    }
+
+    .controls { display: flex; flex-direction: column; gap: 18px; }
+
+    .field-group { display: flex; flex-direction: column; gap: 8px; }
+    .field-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+    .field-hint { font-size: 12px; color: var(--muted); font-weight: 400; }
+
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .choice-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .choice-btn:hover { border-color: rgba(255, 255, 255, 0.28); }
+    .choice-btn.selected-teal {
+      background: var(--teal-dim);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .choice-btn.selected-coral {
+      background: var(--coral-dim);
+      border-color: var(--coral);
+      color: var(--coral);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 76px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      resize: vertical;
+    }
+    textarea:focus { outline: none; border-color: var(--gold); }
+    .conditional-box { margin-top: 6px; display: none; }
+    .conditional-box.visible { display: block; }
+
+    .sticky-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(11, 12, 16, 0.95);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+    .footer-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .footer-status { font-size: 14px; color: var(--muted); }
+    .footer-status strong { color: var(--text); }
+
+    .submit-btn {
+      background: var(--gold);
+      color: #111218;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .submit-btn:hover { opacity: 0.92; }
+    .submit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .toast {
+      position: fixed;
+      top: 86px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: #172728;
+      border: 1.5px solid var(--teal);
+      color: var(--teal);
+      padding: 12px 22px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+      display: none;
+    }
+    .toast.error { background: #2b1918; border-color: var(--coral); color: var(--coral); }
+    .toast.show { display: block; }
+
+    /* Results Table */
+    .results-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .results-item {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .results-item:last-child { border-bottom: none; }
+    .pill-approved { color: var(--teal); font-weight: 700; }
+    .pill-work { color: var(--coral); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="badge">MIRACLE DOJO · VIDEO REVIEW</div>
+        <input id="reviewerName" class="reviewer-input" type="text" placeholder="Your name (optional)" />
+      </div>
+      <div class="tabs" id="tabs"></div>
+      <div class="progress-bar-wrap"><div id="progressFill" class="progress-bar-fill"></div></div>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <div class="sticky-footer" id="stickyFooter">
+    <div class="footer-inner">
+      <div class="footer-status" id="footerStatus">Loading videos…</div>
+      <button id="submitBatchBtn" class="submit-btn" disabled>Done — Submit Batch</button>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://nosbspqiusdacelxivgt.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_MIlrhIwQjIsTtC9lpDoQwg_VVFQwlFJ';
+    const STORAGE_KEY = 'miracle_dojo_review_drafts_v1';
+
+    let VIDEOS = [];
+    let activeTab = 'Batch 1 (1–10)';
+    let drafts = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    let submittedIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY + '_submitted') || '[]'));
+
+    const reviewerInput = document.getElementById('reviewerName');
+    reviewerInput.value = localStorage.getItem('miracle_dojo_reviewer_name') || '';
+    reviewerInput.addEventListener('input', () => {
+      localStorage.setItem('miracle_dojo_reviewer_name', reviewerInput.value.trim());
+    });
+
+    function showToast(msg, isError = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'toast show' + (isError ? ' error' : '');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.className = 'toast'; }, 4200);
+    }
+
+    function saveDrafts() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(drafts));
+      updateFooterAndProgress();
+    }
+
+    function getDraft(id) {
+      if (!drafts[id]) {
+        drafts[id] = {
+          status: null,
+          needs_work_notes: '',
+          message_understandable: null,
+          message_notes: '',
+          visuals_understandable: null,
+          visuals_notes: '',
+          other_feedback: ''
+        };
+      }
+      return drafts[id];
+    }
+
+    function isComplete(id) {
+      const d = drafts[id];
+      return d && d.status !== null && d.message_understandable !== null && d.visuals_understandable !== null;
+    }
+
+    function getVisibleVideos() {
+      if (activeTab === 'All (18)') return VIDEOS;
+      return VIDEOS.filter(v => v.batch === activeTab);
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById('tabs');
+      const tabNames = ['Batch 1 (1–10)', 'Batch 2 (11–18)', 'All (18)', 'Submitted Results'];
+      tabsEl.innerHTML = '';
+      tabNames.forEach(name => {
+        const btn = document.createElement('button');
+        btn.className = 'tab-btn' + (activeTab === name ? ' active' : '');
+        btn.textContent = name;
+        btn.onclick = () => {
+          activeTab = name;
+          renderTabs();
+          if (name === 'Submitted Results') renderResultsView();
+          else renderVideos();
+        };
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function updateFooterAndProgress() {
+      const footer = document.getElementById('stickyFooter');
+      if (activeTab === 'Submitted Results') {
+        footer.style.display = 'none';
+        return;
+      }
+      footer.style.display = 'block';
+      const list = getVisibleVideos();
+      const doneCount = list.filter(v => isComplete(v.id)).length;
+      const pct = list.length ? Math.round((doneCount / list.length) * 100) : 0;
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('footerStatus').innerHTML =
+        `<strong>${doneCount} of ${list.length}</strong> reviewed in ${activeTab}`;
+      const btn = document.getElementById('submitBatchBtn');
+      btn.disabled = doneCount === 0;
+      btn.textContent = doneCount === list.length
+        ? `Done — Submit All ${doneCount} Reviews`
+        : `Done — Submit ${doneCount} Reviewed`;
+    }
+
+    function renderVideos() {
+      const app = document.getElementById('app');
+      const list = getVisibleVideos();
+      app.innerHTML = `
+        <div class="intro-card">
+          <strong>How to review:</strong> Watch each Short below, tap <strong>Approved</strong> or <strong>Needs work</strong>, and answer whether the <strong>message</strong> and <strong>visuals</strong> are easy to understand. Everything auto-saves on your device. When you've finished a batch (e.g. 10 videos), tap <strong>Done — Submit Batch</strong> at the bottom to send your notes straight to Sam.
+        </div>
+      `;
+
+      list.forEach(v => {
+        const d = getDraft(v.id);
+        const card = document.createElement('section');
+        card.className = 'video-card' + (d.status ? ` status-${d.status}` : '');
+        card.id = `card-${v.id}`;
+
+        card.innerHTML = `
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="card-id">#${v.index} · ${v.id}</span>
+              <div class="card-title">${v.title}</div>
+              <div class="card-subtitle">${v.subtitle}</div>
+            </div>
+            ${submittedIds.has(v.id) ? '<span class="submitted-pill">Submitted ✓</span>' : ''}
+          </div>
+          <div class="card-body">
+            <div class="player-wrap">
+              <video controls playsinline preload="metadata" src="${v.videoUrl}"></video>
+            </div>
+            <div class="controls">
+              <div class="field-group">
+                <div class="field-label">1. Decision</div>
+                <div class="btn-row">
+                  <button type="button" class="choice-btn ${d.status === 'approved' ? 'selected-teal' : ''}" data-action="status" data-val="approved">✓ Approved — nothing to change</button>
+                  <button type="button" class="choice-btn ${d.status === 'needs_work' ? 'selected-coral' : ''}" data-action="status" data-val="needs_work">✎ Needs work</button>
+                </div>
+                <div class="conditional-box ${d.status === 'needs_work' ? 'visible' : ''}" data-box="needs_work">
+                  <textarea data-field="needs_work_notes" placeholder="What could be improved?">${d.needs_work_notes || ''}</textarea>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label">2. Is the message understandable? <span class="field-hint">(audio / wording)</span></div>
+                <div class="btn-row">
+                  <button type="button" class="choice-btn ${d.message_understandable === true ? 'selected-teal' : ''}" data-action="msg" data-val="true">Yes</button>
+                  <button type="button" class="choice-btn ${d.message_understandable === false ? 'selected-coral' : ''}" data-action="msg" data-val="false">No</button>
+                </div>
+                <div class="conditional-box ${d.message_understandable === false ? 'visible' : ''}" data-box="msg">
+                  <textarea data-field="message_notes" placeholder="What would make it more understandable? (optional — you can just leave No)">${d.message_notes || ''}</textarea>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label">3. Are the visuals understandable?</div>
+                <div class="btn-row">
+                  <button type="button" class="choice-btn ${d.visuals_understandable === true ? 'selected-teal' : ''}" data-action="vis" data-val="true">Yes</button>
+                  <button type="button" class="choice-btn ${d.visuals_understandable === false ? 'selected-coral' : ''}" data-action="vis" data-val="false">No</button>
+                </div>
+                <div class="conditional-box ${d.visuals_understandable === false ? 'visible' : ''}" data-box="vis">
+                  <textarea data-field="visuals_notes" placeholder="What is not visible? Any corrections or visual improvements? (optional)">${d.visuals_notes || ''}</textarea>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label">4. Any other helpful feedback <span class="field-hint">(optional)</span></div>
+                <textarea data-field="other_feedback" placeholder="Timing, music, voice, pacing, anything else…">${d.other_feedback || ''}</textarea>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Pause other playing videos when one starts
+        const vidEl = card.querySelector('video');
+        vidEl.addEventListener('play', () => {
+          document.querySelectorAll('video').forEach(other => {
+            if (other !== vidEl && !other.paused) other.pause();
+          });
+        });
+
+        card.querySelectorAll('.choice-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const action = btn.dataset.action;
+            const val = btn.dataset.val;
+            if (action === 'status') {
+              d.status = val;
+              card.className = `video-card status-${val}`;
+              card.querySelector('[data-box="needs_work"]').classList.toggle('visible', val === 'needs_work');
+              card.querySelectorAll('[data-action="status"]').forEach(b => b.className = 'choice-btn');
+              btn.classList.add(val === 'approved' ? 'selected-teal' : 'selected-coral');
+            } else if (action === 'msg') {
+              d.message_understandable = val === 'true';
+              card.querySelector('[data-box="msg"]').classList.toggle('visible', !d.message_understandable);
+              card.querySelectorAll('[data-action="msg"]').forEach(b => b.className = 'choice-btn');
+              btn.classList.add(d.message_understandable ? 'selected-teal' : 'selected-coral');
+            } else if (action === 'vis') {
+              d.visuals_understandable = val === 'true';
+              card.querySelector('[data-box="vis"]').classList.toggle('visible', !d.visuals_understandable);
+              card.querySelectorAll('[data-action="vis"]').forEach(b => b.className = 'choice-btn');
+              btn.classList.add(d.visuals_understandable ? 'selected-teal' : 'selected-coral');
+            }
+            saveDrafts();
+          });
+        });
+
+        card.querySelectorAll('textarea').forEach(ta => {
+          ta.addEventListener('input', () => {
+            d[ta.dataset.field] = ta.value;
+            saveDrafts();
+          });
+        });
+
+        app.appendChild(card);
+      });
+
+      updateFooterAndProgress();
+    }
+
+    async function renderResultsView() {
+      updateFooterAndProgress();
+      const app = document.getElementById('app');
+      app.innerHTML = `<div class="results-card">Loading submitted reviews from database…</div>`;
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/video_reviews?select=*&order=created_at.desc`, {
+          headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
+        });
+        const rows = await res.json();
+        if (!Array.isArray(rows) || rows.length === 0) {
+          app.innerHTML = `<div class="results-card">No reviews submitted yet. Once a batch is submitted, every decision and comment will appear here automatically.</div>`;
+          return;
+        }
+        const approvedCount = rows.filter(r => r.status === 'approved').length;
+        const workCount = rows.filter(r => r.status === 'needs_work').length;
+        app.innerHTML = `
+          <div class="results-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+              <div>
+                <h2 style="font-size:18px;">Submitted Reviews (${rows.length})</h2>
+                <div style="font-size:13px;color:var(--muted);">
+                  <span class="pill-approved">${approvedCount} Approved</span> ·
+                  <span class="pill-work">${workCount} Needs Work</span>
+                </div>
+              </div>
+              <button class="tab-btn active" id="exportJsonBtn">Download JSON</button>
+            </div>
+            ${rows.map(r => `
+              <div class="results-item">
+                <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                  <strong>${r.video_id} — ${r.video_title}</strong>
+                  <span class="${r.status === 'approved' ? 'pill-approved' : 'pill-work'}">
+                    ${r.status === 'approved' ? '✓ Approved' : '✎ Needs work'}
+                  </span>
+                </div>
+                <div style="font-size:13px;color:var(--muted);">
+                  Reviewer: ${r.reviewer_name} · Message clear: <strong>${r.message_understandable ? 'Yes' : 'No'}</strong> · Visuals clear: <strong>${r.visuals_understandable ? 'Yes' : 'No'}</strong>
+                </div>
+                ${r.needs_work_notes ? `<div style="font-size:14px;"><strong>Needs work:</strong> ${r.needs_work_notes}</div>` : ''}
+                ${r.message_notes ? `<div style="font-size:14px;"><strong>Message note:</strong> ${r.message_notes}</div>` : ''}
+                ${r.visuals_notes ? `<div style="font-size:14px;"><strong>Visuals note:</strong> ${r.visuals_notes}</div>` : ''}
+                ${r.other_feedback ? `<div style="font-size:14px;"><strong>Other:</strong> ${r.other_feedback}</div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        `;
+        document.getElementById('exportJsonBtn').onclick = () => {
+          const blob = new Blob([JSON.stringify(rows, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'miracle-dojo-reviews.json';
+          a.click();
+        };
+      } catch (e) {
+        app.innerHTML = `<div class="results-card">Could not load submitted reviews: ${e.message}</div>`;
+      }
+    }
+
+    document.getElementById('submitBatchBtn').addEventListener('click', async () => {
+      const list = getVisibleVideos().filter(v => isComplete(v.id));
+      if (!list.length) return;
+      const btn = document.getElementById('submitBatchBtn');
+      btn.disabled = true;
+      btn.textContent = 'Sending reviews…';
+
+      const reviewer = reviewerInput.value.trim() || 'Reviewer';
+      const payload = list.map(v => {
+        const d = getDraft(v.id);
+        return {
+          reviewer_name: reviewer,
+          brand: v.brand,
+          batch_name: v.batch,
+          video_id: v.id,
+          video_title: v.title,
+          source_path: v.sourcePath,
+          status: d.status,
+          needs_work_notes: d.needs_work_notes || '',
+          message_understandable: d.message_understandable,
+          message_notes: d.message_notes || '',
+          visuals_understandable: d.visuals_understandable,
+          visuals_notes: d.visuals_notes || '',
+          other_feedback: d.other_feedback || ''
+        };
+      });
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/video_reviews`, {
+          method: 'POST',
+          headers: {
+            apikey: SUPABASE_KEY,
+            Authorization: `Bearer ${SUPABASE_KEY}`,
+            'Content-Type': 'application/json',
+            Prefer: 'return=minimal'
+          },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(await res.text());
+        list.forEach(v => submittedIds.add(v.id));
+        localStorage.setItem(STORAGE_KEY + '_submitted', JSON.stringify([...submittedIds]));
+        showToast(`✓ Sent ${list.length} reviews to Sam! Thank you!`);
+        renderVideos();
+      } catch (err) {
+        showToast('Could not submit: ' + err.message, true);
+        updateFooterAndProgress();
+      }
+    });
+
+    (async () => {
+      const res = await fetch('videos.json');
+      VIDEOS = await res.json();
+      renderTabs();
+      if (new URLSearchParams(location.search).get('results') === '1') {
+        activeTab = 'Submitted Results';
+        renderTabs();
+        renderResultsView();
+      } else {
+        renderVideos();
+      }
+    })();
+  </script>
+</body>
+</html>
