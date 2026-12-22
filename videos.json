@@ -107,7 +107,7 @@
     "subtitle": "What Are You Holding On To? \u00b7 AI Voice + Solitude + SFX",
     "videoUrl": "videos/s12-court.mp4",
     "sourcePath": "/Volumes/UNWIND /01 SacredHub/Miracle Dojo/Thy Will Be Done - 2026-12-20/SHORTS_WHAT_ARE_YOU_HOLDING_ON_TO/S12 - The court that never closes - v2_full_sound.mp4",
-    "sizeMB": 3.56
+    "sizeMB": 2.99
   },
   {
     "index": 11,
@@ -118,7 +118,7 @@
     "subtitle": "What Are You Holding On To? \u00b7 AI Voice + Trust Yourself",
     "videoUrl": "videos/s13-holding-plane.mp4",
     "sourcePath": "/Volumes/UNWIND /01 SacredHub/Miracle Dojo/Thy Will Be Done - 2026-12-20/SHORTS_WHAT_ARE_YOU_HOLDING_ON_TO/S13 - Holding the plane up - v1_music.mp4",
-    "sizeMB": 2.46
+    "sizeMB": 2.98
   },
   {
     "index": 12,
@@ -151,7 +151,7 @@
     "subtitle": "What Are You Holding On To? \u00b7 AI Voice + Inner Light",
     "videoUrl": "videos/s16-little-pot.mp4",
     "sourcePath": "/Volumes/UNWIND /01 SacredHub/Miracle Dojo/Thy Will Be Done - 2026-12-20/SHORTS_WHAT_ARE_YOU_HOLDING_ON_TO/S16 - The little pot - v1_music.mp4",
-    "sizeMB": 2.94
+    "sizeMB": 2.98
   },
   {
     "index": 15,
@@ -195,6 +195,105 @@
     "subtitle": "What Are You Holding On To? \u00b7 Guided Practice + Togetherness",
     "videoUrl": "videos/s20-put-it-down.mp4",
     "sourcePath": "/Volumes/UNWIND /01 SacredHub/Miracle Dojo/Thy Will Be Done - 2026-12-20/SHORTS_WHAT_ARE_YOU_HOLDING_ON_TO/S20 - Put it down for two minutes - v1_music.mp4",
-    "sizeMB": 3.65
+    "sizeMB": 4.02
+  },
+  {
+    "index": 19,
+    "id": "LD-01",
+    "brand": "luck-dojo",
+    "batch": "Luck Dojo (1\u20139)",
+    "title": "Look before you leap",
+    "subtitle": "Luck Dojo v2 \u00b7 AI Voice + It is Destiny",
+    "videoUrl": "videos/ld-01-look-before-leap.mp4",
+    "sourcePath": "/Volumes/UNWIND /01 SacredHub/Luck Dojo/SHORTS_V2/LD-01 - Look before you leap - v2_music.mp4",
+    "sizeMB": 2.63
+  },
+  {
+    "index": 20,
+    "id": "LD-02",
+    "brand": "luck-dojo",
+    "batch": "Luck Dojo (1\u20139)",
+    "title": "The bullet that missed",
+    "subtitle": "Luck Dojo v2 \u00b7 AI Voice + Solitude",
+    "videoUrl": "videos/ld-02-bullet-that-missed.mp4",
+    "sourcePath": "/Volumes/UNWIND /01 SacredHub/Luck Dojo/SHORTS_V2/LD-02 - The bullet that missed - v2_music.mp4",
+    "sizeMB": 2.64
+  },
+  {
+    "index": 21,
+    "id": "LD-03",
+    "brand": "luck-dojo",
+    "batch": "Luck Dojo (1\u20139)",
+    "title": "Same goal, new door",
+    "subtitle": "Luck Dojo v2 \u00b7 AI Voice + Trust Yourself",
+    "videoUrl": "videos/ld-03-same-goal-new-door.mp4",
+    "sourcePath": "/Volumes/UNWIND /01 SacredHub/Luck Dojo/SHORTS_V2/LD-03 - Same goal, new door - v2_music.mp4",
+    "sizeMB": 3.01
+  },
+  {
+    "index": 22,
+    "id": "LD-04",
+    "brand": "luck-dojo",
+    "batch": "Luck Dojo (1\u20139)",
+    "title": "The gorilla in plain sight",
+    "subtitle": "Luck Dojo v2 \u00b7 AI Voice + It is Destiny",
+    "videoUrl": "videos/ld-04-gorilla-plain-sight.mp4",
+    "sourcePath": "/Volumes/UNWIND /01 SacredHub/Luck Dojo/SHORTS_V2/LD-04 - The gorilla in plain sight - v2_music.mp4",
+    "sizeMB": 3.47
+  },
+  {
+    "index": 23,
+    "id": "LD-05",
+    "brand": "luck-dojo",
+    "batch": "Luck Dojo (1\u20139)",
+    "title": "Drop three hooks",
+    "subtitle": "Luck Dojo v2 \u00b7 AI Voice + It is Destiny",
+    "videoUrl": "videos/ld-05-drop-three-hooks.mp4",
+    "sourcePath": "/Volumes/UNWIND /01 SacredHub/Luck Dojo/SHORTS_V2/LD-05 - Drop three hooks - v2_music.mp4",
+    "sizeMB": 2.48
+  },
+  {
+    "index": 24,
+    "id": "LD-06",
+    "brand": "luck-dojo",
+    "batch": "Luck Dojo (1\u20139)",
+    "title": "Widen the lens",
+    "subtitle": "Luck Dojo v2 \u00b7 AI Voice + Mother Nature",
+    "videoUrl": "videos/ld-06-widen-the-lens.mp4",
+    "sourcePath": "/Volumes/UNWIND /01 SacredHub/Luck Dojo/SHORTS_V2/LD-06 - Widen the lens - v2_music.mp4",
+    "sizeMB": 2.72
+  },
+  {
+    "index": 25,
+    "id": "LD-07",
+    "brand": "luck-dojo",
+    "batch": "Luck Dojo (1\u20139)",
+    "title": "Wait for the tide",
+    "subtitle": "Luck Dojo v2 \u00b7 AI Voice + Trust Yourself",
+    "videoUrl": "videos/ld-07-wait-for-tide.mp4",
+    "sourcePath": "/Volumes/UNWIND /01 SacredHub/Luck Dojo/SHORTS_V2/LD-07 - Wait for the tide - v2_music.mp4",
+    "sizeMB": 3.34
+  },
+  {
+    "index": 26,
+    "id": "LD-08",
+    "brand": "luck-dojo",
+    "batch": "Luck Dojo (1\u20139)",
+    "title": "What happens underground",
+    "subtitle": "Luck Dojo v2 \u00b7 AI Voice + Mother Nature",
+    "videoUrl": "videos/ld-08-underground-roots.mp4",
+    "sourcePath": "/Volumes/UNWIND /01 SacredHub/Luck Dojo/SHORTS_V2/LD-08 - What happens underground - v2_music.mp4",
+    "sizeMB": 2.38
+  },
+  {
+    "index": 27,
+    "id": "LD-09",
+    "brand": "luck-dojo",
+    "batch": "Luck Dojo (1\u20139)",
+    "title": "The $250 headline",
+    "subtitle": "Luck Dojo v2 \u00b7 AI Voice + It is Destiny",
+    "videoUrl": "videos/ld-09-newspaper-250.mp4",
+    "sourcePath": "/Volumes/UNWIND /01 SacredHub/Luck Dojo/SHORTS_V2/LD-09 - The $250 headline - v2_music.mp4",
+    "sizeMB": 3.18
   }
 ]

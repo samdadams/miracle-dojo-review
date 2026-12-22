@@ -21,7 +21,11 @@ SUPABASE_KEY = "sb_publishable_MIlrhIwQjIsTtC9lpDoQwg_VVFQwlFJ"
 
 UNWIND_ROOT = Path("/Volumes/UNWIND ")
 MIRACLE_DOJO_DIR = UNWIND_ROOT / "01 SacredHub/Miracle Dojo"
-READY_DIR = MIRACLE_DOJO_DIR / "READY_TO_PUBLISH"
+LUCK_DOJO_DIR = UNWIND_ROOT / "01 SacredHub/Luck Dojo"
+READY_DIRS = {
+    "miracle-dojo": MIRACLE_DOJO_DIR / "READY_TO_PUBLISH",
+    "luck-dojo": LUCK_DOJO_DIR / "READY_TO_PUBLISH",
+}
 SUMMARY_PATH = MIRACLE_DOJO_DIR / "REVIEW_SUMMARY.md"
 
 
@@ -56,7 +60,8 @@ def main():
         if vid and vid not in latest:
             latest[vid] = row
 
-    READY_DIR.mkdir(parents=True, exist_ok=True)
+    for rd in READY_DIRS.values():
+        rd.mkdir(parents=True, exist_ok=True)
 
     ready_list = []
     flagged_approved = []
@@ -74,8 +79,9 @@ def main():
         if status == "approved" and msg_ok and vis_ok:
             ready_list.append(r)
             src = Path(r.get("source_path") or "")
+            target_dir = READY_DIRS.get(r.get("brand"), READY_DIRS["miracle-dojo"])
             if src.exists():
-                dst = READY_DIR / src.name
+                dst = target_dir / src.name
                 if dst.exists() and dst.stat().st_size == src.stat().st_size:
                     already_count += 1
                 else:
