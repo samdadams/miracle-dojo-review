@@ -406,13 +406,13 @@
     }
 
     function getVisibleVideos() {
-      if (activeTab === 'All (27)') return VIDEOS;
+      if (activeTab === 'All (37)') return VIDEOS;
       return VIDEOS.filter(v => v.batch === activeTab);
     }
 
     function renderTabs() {
       const tabsEl = document.getElementById('tabs');
-      const tabNames = ['Batch 1 (1–10)', 'Batch 2 (11–18)', 'Luck Dojo (1–9)', 'All (27)', 'Submitted Results'];
+      const tabNames = ['Batch 1 (1–10)', 'Batch 2 (11–18)', 'Batch 3 (19–28)', 'Luck Dojo (1–9)', 'All (37)', 'Submitted Results'];
       tabsEl.innerHTML = '';
       tabNames.forEach(name => {
         const btn = document.createElement('button');
